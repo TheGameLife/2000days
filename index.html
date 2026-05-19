@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2000天 · 我们的故事</title>
+<meta name="description" content="这是我们在一起的第一个 2000 天，记录两千个日夜的浪漫与温暖。">
+<meta name="keywords" content="纪念日, 2000天, 爱情, 浪漫, 记录">
+<meta name="author" content="写给最爱的你">
+<meta name="theme-color" content="#1a0a0a">
+<meta property="og:title" content="2000天 · 我们的故事">
+<meta property="og:description" content="两千个日夜，都是你。这是我们在一起的第一个 2000 天。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2000天 · 我们的故事">
+<meta name="twitter:description" content="两千个日夜，都是你。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💕</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&display=swap');
+
+  :root {
+    --bg-primary: #0d0508;
+    --bg-secondary: #1a0a10;
+    --bg-card: rgba(255, 200, 180, 0.04);
+    --rose-gold: #b76e79;
+    --rose-gold-light: #d4a0a0;
+    --rose-gold-bright: #e8b4b8;
+    --accent-warm: #ff8e8e;
+    --accent-gold: #d4a574;
+    --text-primary: #f0e0e0;
+    --text-secondary: #c0a0a0;
+    --text-muted: #8a6868;
+    --glass-border: rgba(212, 160, 160, 0.12);
+    --glass-bg: rgba(255, 220, 210, 0.06);
+    --glass-blur: 20px;
+    --shadow-rose: rgba(183, 110, 121, 0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif SC', serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.8;
+  }
+
+  /* ===== 背景层 ===== */
+  .bg-gradient {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(183,110,121,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(100,40,80,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 90% 40% at 50% 50%, rgba(26,10,16,0.8) 0%, transparent 70%),
+      var(--bg-primary);
+    z-index: 0;
+  }
+
+  .stars {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite;
+    animation-delay: var(--delay);
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.3); }
+  }
+
+  .petals {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  .petal {
+    position: absolute;
+    font-size: 18px;
+    animation: petalFall var(--fall-dur) linear infinite;
+    animation-delay: var(--fall-delay);
+    opacity: 0;
+  }
+  @keyframes petalFall {
+    0% { transform: translateY(-5vh) rotate(0deg) translateX(0); opacity: 0; }
+    5% { opacity: 0.5; }
+    50% { transform: translateY(50vh) rotate(180deg) translateX(40px); opacity: 0.3; }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); opacity: 0; }
+  }
+
+  /* 光晕浮动装饰 */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    animation: orbFloat 20s ease-in-out infinite;
+  }
+  .orb-1 { width: 400px; height: 400px; background: rgba(183,110,121,0.06); top: -100px; right: -100px; animation-delay: 0s; }
+  .orb-2 { width: 300px; height: 300px; background: rgba(212,165,116,0.04); bottom: 10%; left: -80px; animation-delay: -8s; }
+  .orb-3 { width: 250px; height: 250px; background: rgba(183,110,121,0.05); top: 50%; right: 5%; animation-delay: -14s; }
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0); }
+    33% { transform: translate(30px, -20px); }
+    66% { transform: translate(-20px, 30px); }
+  }
+
+  /* ===== 主容器 ===== */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* ===== 滚动淡入 ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ===== Hero ===== */
+  .hero {
+    text-align: center;
+    padding: 100px 20px 80px;
+  }
+  .hero .days-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--rose-gold), var(--accent-warm));
+    color: #fff;
+    padding: 14px 44px;
+    border-radius: 50px;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    margin-bottom: 32px;
+    box-shadow: 0 8px 40px var(--shadow-rose), inset 0 1px 0 rgba(255,255,255,0.15);
+    animation: badgeIn 1s ease both, badgeFloat 4s ease-in-out infinite 1s;
+    font-weight: 600;
+  }
+  @keyframes badgeIn {
+    from { opacity: 0; transform: scale(0.8) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes badgeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .hero h1 {
+    font-size: 3.8rem;
+    font-weight: 300;
+    background: linear-gradient(135deg, var(--rose-gold-bright), var(--accent-gold), var(--accent-warm));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    animation: heroTitle 1.2s ease both 0.2s;
+  }
+  @keyframes heroTitle {
+    from { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    letter-spacing: 3px;
+    font-weight: 300;
+    animation: fadeInUp 1s ease both 0.5s;
+  }
+  .hero .date-range {
+    margin-top: 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    animation: fadeInUp 1s ease both 0.7s;
+  }
+  .hero .counter {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 36px;
+    animation: fadeInUp 1s ease both 0.9s;
+  }
+  .hero .counter .unit {
+    text-align: center;
+  }
+  .hero .counter .unit .num {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--rose-gold-bright);
+    line-height: 1.2;
+  }
+  .hero .counter .unit .label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== Section 通用 ===== */
+  section { margin: 80px 0; }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .section-title h2 {
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--rose-gold-bright);
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+  }
+  .section-title .divider {
+    display: inline-block;
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+  }
+  .section-title .divider::before {
+    content: '✦';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--rose-gold);
+    margin-top: -5px;
+  }
+
+  /* ===== 玻璃态卡片通用 ===== */
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .glass:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 40px var(--shadow-rose);
+    border-color: rgba(212,160,160,0.25);
+  }
+
+  /* ===== 情书区 ===== */
+  .letter {
+    padding: 48px 40px;
+    line-height: 2.2;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    position: relative;
+  }
+  .letter::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+  }
+  .letter::after {
+    content: '❝';
+    position: absolute;
+    top: 12px;
+    left: 24px;
+    font-size: 4rem;
+    color: rgba(183,110,121,0.15);
+    line-height: 1;
+    font-family: serif;
+  }
+  .letter p {
+    text-indent: 2em;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .letter .signature {
+    text-align: right;
+    margin-top: 28px;
+    color: var(--rose-gold-light);
+    font-style: italic;
+    text-indent: 0;
+    font-size: 1rem;
+  }
+
+  /* ===== 时间线 - 左右交替 ===== */
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, transparent, var(--rose-gold), var(--accent-gold), var(--rose-gold), transparent);
+    transform: translateX(-50%);
+  }
+  .timeline-item {
+    position: relative;
+    width: 45%;
+    padding: 24px 28px;
+    margin-bottom: 40px;
+  }
+  .timeline-item:nth-child(odd) {
+    margin-left: 0;
+    text-align: right;
+  }
+  .timeline-item:nth-child(even) {
+    margin-left: auto;
+    text-align: left;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    width: 14px; height: 14px;
+    background: var(--rose-gold);
+    border-radius: 50%;
+    box-shadow: 0 0 16px var(--shadow-rose), 0 0 0 4px var(--bg-primary);
+    z-index: 1;
+  }
+  .timeline-item:nth-child(odd)::before {
+    right: -33px;
+  }
+  .timeline-item:nth-child(even)::before {
+    left: -33px;
+  }
+  .timeline-item .date {
+    font-size: 0.8rem;
+    color: var(--accent-gold);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .timeline-item .event {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.8;
+  }
+  .timeline-item .event-connector {
+    position: absolute;
+    top: 34px;
+    width: 26px;
+    height: 1px;
+    background: var(--glass-border);
+  }
+  .timeline-item:nth-child(odd) .event-connector { right: -26px; }
+  .timeline-item:nth-child(even) .event-connector { left: -26px; }
+
+  /* ===== 底部 ===== */
+  .footer {
+    text-align: center;
+    padding: 80px 20px 60px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+  }
+  .footer .heart {
+    color: var(--accent-warm);
+    animation: heartbeat 1.5s ease infinite;
+    display: inline-block;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.35); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.2); }
+    60% { transform: scale(1); }
+  }
+
+  /* ===== 音乐播放器 ===== */
+  .music-player {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px 10px 10px;
+    background: rgba(13,5,8,0.85);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    cursor: pointer;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    user-select: none;
+  }
+  .music-player:hover {
+    border-color: rgba(212,160,160,0.3);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px var(--shadow-rose);
+  }
+  .music-player .disc {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle 3px at center, var(--bg-primary) 0%, var(--bg-primary) 100%),
+      repeating-radial-gradient(circle at center, transparent 0px, transparent 2px, rgba(183,110,121,0.15) 2px, rgba(183,110,121,0.15) 3px),
+      linear-gradient(135deg, #2a1518, #1a0a10);
+    border: 2px solid var(--rose-gold);
+    flex-shrink: 0;
+    transition: box-shadow 0.3s ease;
+  }
+  .music-player.playing .disc {
+    animation: discSpin 3s linear infinite;
+    box-shadow: 0 0 12px var(--shadow-rose);
+  }
+  @keyframes discSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .music-player .label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .music-player .toggle-icon {
+    font-size: 14px;
+    color: var(--rose-gold-bright);
+  }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 768px) {
+    .hero { padding: 80px 16px 60px; }
+    .hero h1 { font-size: 2.6rem; }
+    .hero .counter { gap: 20px; }
+    .hero .counter .unit .num { font-size: 1.8rem; }
+    .section-title h2 { font-size: 1.6rem; letter-spacing: 3px; }
+    section { margin: 60px 0; }
+    .letter { padding: 36px 24px; font-size: 1rem; line-height: 2; }
+
+    /* 时间线移动端单列 */
+    .timeline::before { left: 16px; }
+    .timeline-item {
+      width: 100%;
+      margin-left: 0 !important;
+      text-align: left !important;
+      padding-left: 44px;
+      padding-right: 16px;
+    }
+    .timeline-item::before {
+      left: 9px !important;
+      right: auto !important;
+    }
+    .timeline-item .event-connector { display: none; }
+
+    .music-player { bottom: 16px; right: 16px; }
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero .days-badge { font-size: 0.85rem; padding: 10px 28px; letter-spacing: 2px; }
+    .hero .subtitle { font-size: 1rem; letter-spacing: 1px; }
+    .container { padding: 16px; }
+  }
+
+  @media (max-width: 380px) {
+    .hero .counter { gap: 12px; }
+    .hero .counter .unit .num { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 背景装饰 -->
+<div class="bg-gradient"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- 星空 -->
+<div class="stars" id="stars"></div>
+
+<!-- 花瓣 -->
+<div class="petals" id="petals"></div>
+
+<!-- 音乐播放器 -->
+<div class="music-player" id="musicPlayer" onclick="toggleMusic()">
+  <div class="disc" id="musicDisc"></div>
+  <span class="label" id="musicLabel">背景音乐</span>
+  <span class="toggle-icon" id="musicIcon">▶</span>
+</div>
+<audio id="bgmAudio" loop preload="auto">
+  <source src="media/bgm.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="days-badge" id="daysBadge">💕 <span id="dayCount">2000</span> DAYS</div>
+    <h1>两千个日夜<br>都是你</h1>
+    <p class="subtitle">这是我们在一起的第一个 <span id="subtitleDays">2000</span> 天</p>
+    <p class="date-range" id="dateRange"></p>
+    <div class="counter" id="counter">
+      <div class="unit"><div class="num" id="counterYears">0</div><div class="label">年</div></div>
+      <div class="unit"><div class="num" id="counterMonths">0</div><div class="label">月</div></div>
+      <div class="unit"><div class="num" id="counterDays">0</div><div class="label">天</div></div>
+      <div class="unit"><div class="num" id="counterHours">0</div><div class="label">时</div></div>
+    </div>
+  </section>
+
+  <!-- 情书 -->
+  <section class="reveal">
+    <div class="section-title">
+      <h2>写给你</h2>
+      <div class="divider" style="position:relative;"></div>
+    </div>
+    <div class="letter glass">
+      <p>老公,honey(#^.^#))：</p>
+      <p>翻看照片的时候，我们之间走过的细节才慢慢地浮现了出来……</p>
+      <p>还记得最开始见到你的那一天，其实就对你产生了兴趣，因为你走来的时候，刚好站在阳光里，一时间，我有点恍惚，不过，看你，好像不怎么爱说话的样子，背着白色的包，那时候，你还是有刘海的样子，沉默寡言，结果后来，因为雷嘉程还是谁的"好心"，离家远，他不去那个西青营业厅，于是我们两就分到了一个营业厅。第一天在hr会议室，我发现你也在计时，出门、坐地铁、等地铁各耗时多少分钟，发现了我们之间第一个共同点。</p>
+      <p>后来，到了营业厅，你天天找我聊天（虽然后来才知道不是因为对我感兴趣），我渐渐心情被你带动，于是在认识一周后，我就找你"质问"是不是喜欢我！哈哈哈，其实，也算告白啦，我喜欢你，当时我知道你也要考研，而且，每天晚上都会先去健身，回去还要学习，天知道，我觉得这样的人有多么的厉害，虽然，你当时告诉我并不喜欢我，不过呢，你跟我真的很不一样，你还是会（要）继续和我相处（说什么，只是不喜欢，又不是不可能，当时我心想什么鬼逻辑╭(╯^╰)╮，怕不是个渣男吧，我是那种不能在一起就要马上和你绝交的人，哈哈哈，这么看来，你是不是应该一早就知道我的性格），其中呢，我记得你测试我两次吧，或许是伤害我两次，我当时也在半夜睡不着觉，翻来覆去的哭过，但是，每一次，我还是告诉自己，我就是喜欢你，不再下什么不能在一起就趁早分开这种决定，毅然决然地走向你，不过，当时，我还是给自己心里有一个时间，我才不要等你半年（你说的起码要认识半年，哇，会想到这里，我才发现你其实也是一以贯之的，天啦撸，我们两到底怎么在一起的哈哈哈），我要12月底之前就回重庆，裸辞考研，没想到，在此之前，居然在11月26日这天，你跟我告白了，还问我能不能接受异地（我们现在正在异地😁，算不算一种命中注定？）我毫不犹豫地告诉你，我可以，是的，我可以，看着桌面上的结婚照，再一次回答我可以，异地也好，再也见不到你也好，我都已经无法再喜欢上别人，你在我心里，非常非常非常大，非常非常重，听所有的情歌，看所有的风景，想的都是你，（从此，幻想的x对象有了具体的样子hhh），真的好幸福，能有这么强烈的喜欢一个人的感觉。</p>
+      <p>后来，我们住在了一起，在市区的老房子，你在家当全职煮夫，我们为了准备参加你哥哥的婚礼一直在准备减肥，那段时间是我最瘦的时候，我还记得，96.5。那段时间，我们简直爱惨了，床头都是我们的甜蜜合照，头像也是对方的照片，现在回想起来简直就是恋爱脑。再后来突然就离职了，我们去你家里待了几个月，第一次见到了你的妈妈，现在也是我的妈妈，我们都在备考，那段时光，我们每天学习，下午会出去散散步，聊聊天，一边焦虑一边惬意，那段时间，我们还创下了连续10天ml的记录，哈哈哈，我因为……半夜生你气气哭，你知道后就跟我说要天天ml，hhhh。</p>
+      <p>再后来，21年10月底我回到了重庆，我决定要走的那天，你在腾讯会议里哭得不像话，（看起来真的好像大狗狗委屈的表情，好乖），12月底你考完也来重庆了，没想到没考上，就一直待在重庆，中途还当了一个月外卖员，攒钱在江南水岸租了房子，一边学习，一边陪我读研，天，太纯爱了，我还记得，我们当时瞒着家里，还没开学的时候，我只能时不时来看你，你一个人在那边孤不孤独呢，我还记得在江南水岸的第一个晚上，你送我去坐公交车，穿着那个烂烂的我的灰色t恤，我在车窗看着你，一点也舍不得走，你看着那么坚强，谁知道你会不会回去就哭了呢，我的宝贝呀，我们越来越好了呢，会越来越好的，会在一起的。</p>
+      <p>后来，终于，漫长的考研又结束了，幸运的是，你这次考上了电子科大，我和阿姨和你一起去了四姑娘山，陪你开学。在你研一的时候，我还有一次偷偷来找你，实在是太想了，嘻嘻。研二，你就去了一段时间深圳，我去深圳找你，还在你的卧室里吃了榴莲，那次见你的时候，心一直蹦蹦跳，真的好有感觉，为什么你就穿着黑t加牛仔裤就那么有吸引力，（现在想起来都心跳加速，当然啦，也有可能是因为……哈哈哈哈），我们去看了第一个海，</p>
+      <p>再后来，是去了桂林吗？经历了非常难忘的一段旅程，不敢相信，我们居然走了好几个小时！你的腿都被蚊子咬坏了，小狗狗为了陪我玩，满头大汗，ლ(°◕‵ƹ′◕ლ)，下次记得穿长裤子哦，对了，那个啤酒鱼好好吃！吃了好几次，还是觉得好吃！</p>
+      <p>再后来呢，就是回归了城市，老师叫你回成都做实验，我们度过了一些时光，搬了好几次家，吵了好几次架，你从深圳回来的前几天总觉得你陌生，但是待几天就会好很多，巴拉巴拉那段时光，有点子无聊吧，在郫都那边的时候，你天天就是去实验室，晚上十点过才回来，也要跑实验，我总怪你不陪我，自己赌气跑出去玩，害得你一个人伤心的坐在电梯口等我，后来去海康实习，没那么忙，也比较忙，我在家里做好饭等你回家，晚上会一起出去散散步，平凡的日子，终于要到了我上班的日子，你在家里准备博士，总是比较苦涩呢，好像自从我们两开始忙起来以后就开始变得没以前那么开心了，是吗，我也不知道，</p>
+      <p>我恨我自己，千万次，我都想要你离开你，因为你不在我身边，因为我想抱你，周围却只有空气，我想要猛烈地爱，却无从下手，感情好像无处安放，</p>
+      <p>我恨我自己，那段时光，在你在我身边的时候，不能让你、没有让你更开心一点，我恨我自己为什么被世间的其他时间耗尽了精力，</p>
+      <p>如果说，爱你，能给我带来什么？能帮我解决内耗吗，能让我从此就快乐起来吗？我应该把爱你这件事，当做所有的解脱吗，当作桃花源吗，对其他所有的一切都视而不见，直至真的消失吗</p>
+      <p>不是的，</p>
+      <p>最开始和你在一起的时候，确实很甜，最初两年，我真的不会去想关于自己人生的事情，恋爱的魔力。在一起2000天，时间越久，我越发现，原来爱你，并不能帮我直接解决掉所有的困难（先说不是你没用的意思）。</p>
+      <p>如今，我发现一切还是都存在，我要面对的事情，随着经历、随着我的努力，我到达的地方，一切都顺其自然地到来、显现了，我感到很大的压力，我不断地给出自己答案，裸辞？考编？我只工作十年理财总额达到100万就离职？我到底要逃到哪里去？去哪里，做什么才是我心中安放之处？我能依靠你吗？你养我我就会快乐吗？你的压力会大吗？我要怎么样让我们都感到幸福？如果我不幸福，你能拯救我吗？如果我幸福，我可以让你也幸福吗？至少体会到爱情、家庭的幸福……</p>
+      <p>抛开它们，抛开所有的问题和答案……</p>
+      <p>我爱你，</p>
+      <p>不管怎么样，我要去哪里，不管吵多少次架，不管我们要彼此磨合多久，不管我们会因为与社会互动彼此改变了多少，</p>
+      <p>我爱你，我会追随你，我会带领你，我会改善，我会改变，</p>
+      <p>我会让你感受这个世界最丰富、独特的情感体验，</p>
+      <p>我会把我所有的水都浇给你。</p>
+      <p>谢谢你，在2026年5月1日，选择与我结为伴侣，</p>
+      <p>让我们爱下去吧，宝贝。</p>
+      <p class="signature">—— 2000天快乐 ❤️</p>
+    </div>
+  </section>
+
+
+  <!-- 时间线 -->
+  <section class="reveal">
+    <div class="section-title">
+      <h2>我们走过的路</h2>
+      <div class="divider" style="position:relative;"></div>
+    </div>
+    <div class="timeline" id="timeline">
+      <!-- 时间线通过 JS 生成 -->
+    </div>
+  </section>
+
+  <div class="footer reveal">
+    <p>Made with <span class="heart">❤</span> · <span id="footerDays">2000</span>天 · 未完待续</p>
+  </div>
+
+</div>
+
+<script>
+// ============ 计算日期 ============
+const START_DATE = '2020-11-26';
+const start = new Date(START_DATE);
+
+function updateCounter() {
+  const now = new Date();
+  const diff = now - start;
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const years = Math.floor(days / 365.25);
+  const months = Math.floor((days % 365.25) / 30.44);
+  const remainDays = Math.floor((days % 365.25) % 30.44);
+
+  const today = now;
+  const dateStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+
+  document.getElementById('dateRange').textContent = `${START_DATE} → ${dateStr} · 第 ${days} 天`;
+  document.getElementById('dayCount').textContent = days;
+  document.getElementById('subtitleDays').textContent = days;
+  document.getElementById('footerDays').textContent = days;
+
+  animateNumber('counterYears', years);
+  animateNumber('counterMonths', months);
+  animateNumber('counterDays', remainDays);
+  animateNumber('counterHours', hours);
+
+  // 更新时间线最后一个事件
+  const lastEvent = document.querySelector('.timeline-item:last-child .event');
+  if (lastEvent) lastEvent.textContent = `第 ${days} 天 · 2000天快乐 🎉`;
+}
+
+// 数字跳动
+function animateNumber(id, target) {
+  const el = document.getElementById(id);
+  const current = parseInt(el.textContent) || 0;
+  if (current === target) return;
+  const duration = 1200;
+  const startTime = performance.now();
+  function step(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(current + (target - current) * eased);
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+updateCounter();
+
+// ============ 滚动淡入 ============
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ============ 星空 ============
+const starsContainer = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  const size = Math.random() * 2.5 + 0.8;
+  star.style.width = size + 'px';
+  star.style.height = size + 'px';
+  star.style.setProperty('--dur', (Math.random() * 4 + 2) + 's');
+  star.style.setProperty('--delay', Math.random() * 6 + 's');
+  starsContainer.appendChild(star);
+}
+
+// ============ 花瓣 ============
+const petalsContainer = document.getElementById('petals');
+const petalEmojis = ['🌸', '🩷', '🌺', '💮', '🌷', '✿'];
+for (let i = 0; i < 15; i++) {
+  const petal = document.createElement('div');
+  petal.className = 'petal';
+  petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+  petal.style.left = Math.random() * 100 + '%';
+  petal.style.fontSize = (Math.random() * 10 + 14) + 'px';
+  petal.style.setProperty('--fall-dur', (Math.random() * 12 + 12) + 's');
+  petal.style.setProperty('--fall-delay', Math.random() * 18 + 's');
+  petalsContainer.appendChild(petal);
+}
+
+// ============ 时间线 ============
+const timeline = document.getElementById('timeline');
+const events = [
+  { date: '2020.11.26', text: '那天我们在一起了 💕' },
+  { date: '2021.02.14', text: '第一个情人节，你送了我一束花' },
+  { date: '2021.11.23', text: '一周年 🎂 第一次一起旅行' },
+  { date: '2022.11.23', text: '两周年，越来越习惯有你的生活' },
+  { date: '2023.11.23', text: '三周年，吵过架但更确定彼此' },
+  { date: '2024.11.23', text: '四周年，距离不是问题' },
+  { date: '2025.11.23', text: '五周年，我们更好了' },
+  { date: '2026.05.01', text: '我们结婚了 💍' },
+  { date: '今天', text: `第 ${Math.floor((new Date() - start) / (1000*60*60*24))} 天 · 2000天快乐 🎉` },
+];
+
+events.forEach((e, i) => {
+  const item = document.createElement('div');
+  item.className = 'timeline-item glass';
+  item.innerHTML = `
+    <div class="event-connector"></div>
+    <div class="date">${e.date}</div>
+    <div class="event">${e.text}</div>`;
+  timeline.appendChild(item);
+});
+
+// ============ 背景音乐 ============
+const bgmAudio = document.getElementById('bgmAudio');
+const musicPlayer = document.getElementById('musicPlayer');
+const musicDisc = document.getElementById('musicDisc');
+const musicLabel = document.getElementById('musicLabel');
+const musicIcon = document.getElementById('musicIcon');
+let isMusicPlaying = false;
+
+function toggleMusic() {
+  if (isMusicPlaying) {
+    bgmAudio.pause();
+    musicPlayer.classList.remove('playing');
+    musicIcon.textContent = '▶';
+    musicLabel.textContent = '背景音乐';
+  } else {
+    bgmAudio.play().catch(() => {
+      musicLabel.textContent = '暂无音乐';
+    });
+    musicPlayer.classList.add('playing');
+    musicIcon.textContent = '⏸';
+    musicLabel.textContent = '播放中...';
+  }
+  isMusicPlaying = !isMusicPlaying;
+}
+
+// 页面加载时尝试自动播放
+window.addEventListener('load', () => {
+  bgmAudio.play().then(() => {
+    isMusicPlaying = true;
+    musicPlayer.classList.add('playing');
+    musicIcon.textContent = '⏸';
+    musicLabel.textContent = '播放中...';
+  }).catch(() => {
+    // 浏览器拦截自动播放，等待首次交互
+    document.addEventListener('click', function firstClick() {
+      bgmAudio.play().then(() => {
+        isMusicPlaying = true;
+        musicPlayer.classList.add('playing');
+        musicIcon.textContent = '⏸';
+        musicLabel.textContent = '播放中...';
+      }).catch(() => {});
+      document.removeEventListener('click', firstClick);
+    }, { once: true });
+  });
+});
+</script>
+
+</body>
+</html>
